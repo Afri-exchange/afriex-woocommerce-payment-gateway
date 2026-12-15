@@ -697,6 +697,13 @@ class Afriex_Checkout_Return {
 			return $order;
 		}
 
+		// Without the key, only a signed-in shopper may see the panel. For a
+		// visitor who is not signed in, view_order passes on any guest order,
+		// because both user ids are 0, and the panel prints the order key.
+		if ( ! is_user_logged_in() ) {
+			return null;
+		}
+
 		// phpcs:ignore WordPress.WP.Capabilities.Unknown -- view_order is WooCommerce's own meta capability, mapped in WC_Post_Types/wc_shop_order_map_meta_cap; it is the same check WooCommerce's own order-received template makes.
 		return current_user_can( 'view_order', $order_id ) ? $order : null;
 	}
